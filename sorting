@@ -1,0 +1,140 @@
+#include<iostream>
+using namespace std;
+void bblesort(int arr[], int n) {
+	for (int i = 0; i < n - 1; i++) {
+		bool swaped = true;
+		for (int k = 0; k < n - i - 1; k++) {
+			if (arr[k] >arr[k + 1]) {
+				int temp = arr[k];
+				arr[k] = arr[k + 1];
+				arr[k + 1] = temp;
+			}
+		}
+		if (!swaped) break;
+	}
+}
+void selectionsort(int arr[], int n) {
+	for (int i = 0; i < n - 1; i++) {
+		int minindex = i;
+		for (int k = i + 1; k < n; k++) {
+			if (arr[k] < arr[minindex]) {
+				minindex = k;
+			}
+		
+		}
+		int temp = arr[i];
+		arr[i] = arr[minindex];
+		arr[minindex] = temp;
+	}
+}
+void insertionsort(int arr[], int n) {
+	for (int i = 1; i < n; i++) {
+		int crrent = arr[i];
+		int previos = i - 1;
+		while (previos >= 0 && arr[previos ] > crrent) {
+			arr[previos + 1] = arr[previos];
+			previos--;
+		}
+		arr[previos + 1] = crrent;
+	}
+}
+int  linearsearc(int arr[], int n, int ke) {
+	for (int i = 0; i < n; i++) {
+		if (arr[i] == ke) {
+			return i;
+		}
+
+	}
+	return -1;
+
+}
+int binarsearc(int arr[], int n, int ke) {
+	int low = 0;
+	int high = n-1;
+	while(low<=high){
+		int mid = (low + high )/ 2;
+		if (arr[mid] == ke) {
+			return mid;
+		}
+		else if (arr[mid] < ke) {
+			low = mid + 1;
+		}
+		else
+			high = mid - 1;
+		
+	}
+	return -1;
+}
+void displa(int arr[], int n) {
+	for (int i = 0; i < n; i++) {
+		cout << arr[i] << " ";
+	}
+	cout << endl;
+}
+int main() {
+	int n;
+	cout << "enter te nmber of elements" << endl;
+	cin >> n;
+	int arr[100];
+	cout << "enter"<<n<<" elements" << endl;
+	for (int i = 0; i < n; i ++ ) {
+		cin >> arr[i];
+	}
+	int choice;
+	do {
+		cout << "#########___enter your choice___#######" << endl;
+		cout << " 1..binar searc" << endl;
+		cout << " 2..linear searc" << endl;
+		cout << " 3..bble sort" << endl;
+		cout << " 4..selectiin sort" << endl;
+		cout << " 5..inserton sort" << endl;
+		cout << " 6..exist program" << endl;
+		cin >> choice;
+		switch (choice)
+		{ 
+		case 1: {
+			int ke;
+			cout << "Enter number to be found: ";
+			cin >> ke;
+			int pos = binarsearc(arr, n, ke);
+			if (pos != -1)
+				cout << "Found at index " << pos << endl;
+			else
+				cout << "Not found" << endl;
+			break;
+		}
+		case 2: {
+			int ke;
+			cout << "Enter number to be found: ";
+			cin >> ke;
+			int pos = linearsearc(arr, n, ke);
+			if (pos != -1)
+				cout << "Found at index " << pos << endl;
+			else
+				cout << "Not found" << endl;
+			break;
+		}
+
+		case 3:
+			bblesort(arr, n);
+			cout << "Array after bble  Sort: ";
+			displa(arr, n);
+			break;
+		case 4:
+			selectionsort(arr, n);
+			cout << "Array after selection  Sort: ";
+			displa(arr, n);
+			break;
+		case 5:
+			insertionsort(arr, n);
+			cout << "Array after insertion Sort: ";
+			displa(arr, n);
+			break;
+		case 6:
+			cout << "existing program" << endl;
+		default:
+			cout << "invalid enter";
+			break;
+		}
+	} while (choice != 6);
+}
